@@ -1,0 +1,76 @@
+<%- include('partials/head', { title: 'Transactions' }) %>
+<h1>Transactions</h1>
+
+<form method="GET" action="/transactions">
+  <div>
+    <label>Town</label>
+    <select name="town_code">
+      <option value="">(any)</option>
+      <% towns.forEach(t => { %>
+        <option value="<%= t.town_code %>" <%= town_code===t.town_code ? 'selected' : '' %>><%= t.town_name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label>Flat type</label>
+    <select name="flat_type">
+      <option value="">(any)</option>
+      <% flatTypes.forEach(ft => { %>
+        <option value="<%= ft.flat_type %>" <%= flat_type===ft.flat_type ? 'selected' : '' %>><%= ft.flat_type %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label>Flat model</label>
+    <select name="flat_model">
+      <option value="">(any)</option>
+      <% flatModels.forEach(fm => { %>
+        <option value="<%= fm.flat_model %>" <%= flat_model===fm.flat_model ? 'selected' : '' %>><%= fm.flat_model %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label>Month from</label>
+    <input name="from" value="<%= from || '' %>" placeholder="YYYY-MM"/>
+  </div>
+  <div>
+    <label>Month to</label>
+    <input name="to" value="<%= to || '' %>" placeholder="YYYY-MM"/>
+  </div>
+  <div>
+    <label>Limit</label>
+    <input name="limit" value="<%= limit %>" />
+  </div>
+  <button class="btn" type="submit">Apply filters</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Month</th>
+      <th>Town</th>
+      <th>Address</th>
+      <th>Flat Type</th>
+      <th>Model</th>
+      <th>Area</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <td><%= r.transaction_id %></td>
+      <td><%= r.month %></td>
+      <td><%= r.town_name %></td>
+      <td><a href="/buildings/<%= r.building_id %>"><%= r.blk_no %> <%= r.street %></a></td>
+      <td><%= r.flat_type %></td>
+      <td><%= r.flat_model %></td>
+      <td><%= r.floor_area_sqm || '' %></td>
+      <td><%= r.resale_price %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>

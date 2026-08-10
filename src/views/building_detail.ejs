@@ -1,0 +1,43 @@
+<%- include('partials/head', { title: 'Building ' + building.building_id }) %>
+<h1>Building <%= building.building_id %></h1>
+
+<p>
+  <strong>Address:</strong> <%= building.blk_no %> <%= building.street %><br/>
+  <strong>Town:</strong> <%= building.town_name %> (<%= building.town_code %>)<br/>
+  <strong>Year completed:</strong> <%= building.year_completed || '' %><br/>
+  <strong>Max floor level:</strong> <%= building.max_floor_lvl || '' %><br/>
+  <strong>Total dwelling units:</strong> <%= building.total_dwelling_units || '' %>
+</p>
+
+<h2>Room stock</h2>
+<table>
+  <thead><tr><th>Room Type</th><th>Sold Units</th><th>Rental Units</th></tr></thead>
+  <tbody>
+  <% stock.forEach(s => { %>
+    <tr>
+      <td><%= s.room_type %></td>
+      <td><%= s.sold_units === null ? '' : s.sold_units %></td>
+      <td><%= s.rental_units === null ? '' : s.rental_units %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>Recent transactions</h2>
+<table>
+  <thead><tr><th>Month</th><th>Flat Type</th><th>Model</th><th>Storey</th><th>Area (sqm)</th><th>Price</th></tr></thead>
+  <tbody>
+  <% tx.forEach(t => { %>
+    <tr>
+      <td><%= t.month %></td>
+      <td><%= t.flat_type %></td>
+      <td><%= t.flat_model %></td>
+      <td><%= t.storey_range || '' %></td>
+      <td><%= t.floor_area_sqm || '' %></td>
+      <td><%= t.resale_price %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>

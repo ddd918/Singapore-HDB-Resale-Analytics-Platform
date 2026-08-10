@@ -1,0 +1,28 @@
+<%- include('partials/head', { title: 'Towns' }) %>
+<h1>Towns</h1>
+<p class="small">Building and transaction summary by town.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Town</th>
+      <th>Town Code</th>
+      <th>Buildings</th>
+      <th>Transactions</th>
+      <th>Avg Resale Price</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <td><%= r.town_name %></td>
+      <td><%= r.town_code %></td>
+      <td><%= r.buildings %></td>
+      <td><%= r.transactions %></td>
+      <td><%= r.avg_price === null ? '' : r.avg_price %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>

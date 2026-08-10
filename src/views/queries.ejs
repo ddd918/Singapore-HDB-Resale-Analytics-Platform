@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: 'Report Queries' }) %>
+<h1>Report Queries</h1>
+<p class="small">These are research questions the database helps answer.</p>
+
+<h2>1) Average resale price by town and flat type</h2>
+<pre><code><%= sql1 %></code></pre>
+<table>
+  <thead><tr><th>Town</th><th>Flat type</th><th>Transactions</th><th>Avg resale price</th></tr></thead>
+  <tbody>
+  <% q1.forEach(r => { %>
+    <tr><td><%= r.town_name %></td><td><%= r.flat_type %></td><td><%= r.transactions %></td><td><%= r.avg_resale_price %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>2) Top 10 most expensive transactions</h2>
+<pre><code><%= sql2 %></code></pre>
+<table>
+  <thead><tr><th>Price</th><th>Month</th><th>Town</th><th>Address</th><th>Flat type</th><th>Model</th></tr></thead>
+  <tbody>
+  <% q2.forEach(r => { %>
+    <tr>
+      <td><%= r.resale_price %></td>
+      <td><%= r.month %></td>
+      <td><%= r.town_name %></td>
+      <td><a href="/buildings/<%= r.building_id %>"><%= r.blk_no %> <%= r.street %></a></td>
+      <td><%= r.flat_type %></td>
+      <td><%= r.flat_model %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>3) Stock summary by town and room type</h2>
+<pre><code><%= sql3 %></code></pre>
+<table>
+  <thead><tr><th>Town</th><th>Room type</th><th>Sold units</th><th>Rental units</th></tr></thead>
+  <tbody>
+  <% q3.forEach(r => { %>
+    <tr><td><%= r.town_name %></td><td><%= r.room_type %></td><td><%= r.sold_units %></td><td><%= r.rental_units %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>

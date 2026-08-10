@@ -1,0 +1,36 @@
+<%- include('partials/head', { title: 'Buildings' }) %>
+<h1>Buildings</h1>
+
+<form method="GET" action="/buildings">
+  <div>
+    <label for="q">Search</label>
+    <input id="q" name="q" value="<%= q || '' %>" placeholder="e.g., 123 ANG MO KIO AVE 3 or 'ANG MO KIO'"/>
+    <button class="btn" type="submit">Search</button>
+  </div>
+  <div class="small">Search matches block, street, or town name.</div>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Address</th>
+      <th>Town</th>
+      <th>Year Completed</th>
+      <th>Total Units</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <td><a href="/buildings/<%= r.building_id %>"><%= r.building_id %></a></td>
+      <td><%= r.blk_no %> <%= r.street %></td>
+      <td><%= r.town_name %></td>
+      <td><%= r.year_completed || '' %></td>
+      <td><%= r.total_dwelling_units || '' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>
